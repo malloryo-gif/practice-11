@@ -3,6 +3,8 @@ const express = require("express");
 
 const app = express();
 
+const greeting = process.env.GREETING || "Hello from your deployed app!";
+
 // Allows the server to receive JSON data
 app.use(express.json());
 
@@ -17,7 +19,7 @@ app.get("/", (req, res) => {
 // Practice 9: GET request
 app.get("/api/message", (req, res) => {
     res.json({
-        message: "Hello! My Node.js application is working."
+        message: greeting
     });
 });
 
